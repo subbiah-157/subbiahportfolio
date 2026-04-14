@@ -85,7 +85,7 @@ export default function HeroSection() {
                                 <div className="image-glow"></div>
                                 <div className="image-border"></div>
                                 <img
-                                    src="/images/Subbiah.png"
+                                    src="/images/subbiah.png"
                                     alt="Subbiah SM"
                                     className="profile-photo"
                                 />
