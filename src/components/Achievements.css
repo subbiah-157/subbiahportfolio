@@ -1,0 +1,461 @@
+/* ============================================================
+   ACHIEVEMENTS SECTION — Premium Certificate Slider
+   ============================================================ */
+
+.achievements-section {
+  padding: 50px 0;
+  color: #e2e8f0;
+  overflow: hidden;
+  position: relative;
+}
+
+.achievements-content {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 10px;
+}
+
+/* ── Particles ─────────────────────────────────────────── */
+.achievements-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ach-particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: achParticleFloat linear infinite;
+  opacity: 0;
+}
+
+@keyframes achParticleFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+
+  20% {
+    opacity: 0.5;
+  }
+
+  80% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scale(0.5);
+  }
+}
+
+/* ── Header ────────────────────────────────────────────── */
+.achievements-header {
+  text-align: center;
+  margin-bottom: 70px;
+  z-index: 10;
+}
+
+.ach-subtitle {
+  font-size: 13px;
+  color: #818cf8;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.ach-heading {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.ach-highlight {
+  background: linear-gradient(135deg, #6366f1, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ach-subheading {
+  font-size: 17px;
+  color: #94a3b8;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Slider Container ──────────────────────────────────── */
+.achievements-slider-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 10;
+  margin-bottom: 60px;
+}
+
+.achievements-slider-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  perspective: 1200px;
+}
+
+/* Glass Blur Edges */
+.slider-edge-blur {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.left-blur {
+  left: 0;
+  background: linear-gradient(to right, #020617 20%, transparent);
+}
+
+.right-blur {
+  right: 0;
+  background: linear-gradient(to left, #020617 20%, transparent);
+}
+
+.achievements-slider {
+  display: flex;
+  gap: 50px;
+  padding: 60px 0;
+  overflow-x: auto;
+  scroll-behavior: auto; /* Handled by JS for smooth linear motion */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transform-style: preserve-3d;
+}
+
+.achievements-slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Navigation Buttons ────────────────────────────────── */
+.slider-nav-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.slider-nav-btn:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+  transform: scale(1.1);
+  color: #818cf8;
+}
+
+/* ── Certificate Hover Elements ────────────────────────── */
+.cert-hover-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(99, 102, 241, 0.95);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+  transform: scale(0.8);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cert-card:hover .cert-hover-icon {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Modal Implementation */
+.cert-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.92);
+  backdrop-filter: blur(15px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cert-modal-content {
+  position: relative;
+  max-width: 1000px;
+  width: 95%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modal-image {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+  position: absolute;
+  top: -60px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  background: #ef4444;
+  transform: rotate(90deg);
+}
+
+@media (max-width: 900px) {
+  .slider-nav-btn {
+    display: none;
+  }
+
+  .achievements-slider-wrapper {
+    gap: 0;
+  }
+
+  .slider-edge-blur {
+    width: 40px;
+  }
+}
+
+/* ── Certificate Card ──────────────────────────────────── */
+.cert-card {
+  min-width: 320px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(99, 102, 241, 0.5);
+  border-radius: 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.cert-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 
+    0 30px 70px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(99, 102, 241, 0.3);
+}
+
+.cert-image-wrapper {
+  width: 100%;
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.cert-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.cert-card:hover .cert-image {
+  transform: scale(1.08);
+}
+
+/* ── Decorative Elements ────────────────────────────────── */
+.cert-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cert-card:hover .cert-overlay {
+  opacity: 1;
+}
+
+.card-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle at center, rgba(99, 102, 241, 0.25) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  border-radius: 40px;
+  filter: blur(30px);
+  z-index: -1;
+}
+
+.cert-card:hover .card-glow {
+  opacity: 1 !important;
+  background: radial-gradient(circle at center, rgba(168, 85, 247, 0.3) 0%, transparent 70%);
+}
+
+.card-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  border: 1px solid transparent;
+
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.2),
+    transparent 50%,
+    rgba(168, 85, 247, 0.2)
+  ) border-box;
+
+  /* ✅ Webkit (Chrome, Safari) */
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box,
+                 linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+
+  /* ✅ Standard (Firefox + future support) */
+  mask: linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  pointer-events: none;
+  opacity: 0.6;
+  transition: all 0.4s ease;
+}
+
+.cert-card:hover .card-border {
+  opacity: 1;
+  background: linear-gradient(135deg, 
+    rgba(99, 102, 241, 0.5), 
+    transparent 40%, 
+    rgba(168, 85, 247, 0.5)) border-box;
+}
+
+
+/* ── Stats ────────────────────────────────────────────── */
+.achievements-stats {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, rgba(99, 102, 241, 0.3), transparent);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .cert-card {
+    min-width: 300px;
+    padding: 12px;
+  }
+
+  .cert-image-wrapper {
+    height: 180px;
+    border-radius: 12px;
+  }
+
+  .slider-nav-btn {
+    display: none;
+  }
+
+  .achievements-slider {
+    gap: 20px;
+    padding: 30px 0;
+  }
+
+  .achievements-content {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .achievements-section {
+    padding: 60px 0;
+  }
+
+  .cert-card {
+    min-width: 280px;
+  }
+
+  .achievements-stats {
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+}
