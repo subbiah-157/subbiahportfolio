@@ -14,6 +14,9 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "Subbiah Muthu | AI-Powered Full Stack Developer",
   description: "AI-Powered Full Stack Developer Portfolio",
+  icons: {
+    icon: "/images/logo.png",
+  },
 };
 
 export default function RootLayout({ children }) {
