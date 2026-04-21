@@ -1,5 +1,4 @@
 import nodemailer from "nodemailer";
-import path from "path";
 
 export async function POST(req) {
   try {
@@ -35,6 +34,40 @@ export async function POST(req) {
       },
     });
 
+    const footerHtml = `
+      <!-- Footer -->
+      <div style="background: #0f172a url('https://subbiahportfolio.vercel.app/images/footerbg.png') no-repeat center center; background-size: cover; padding: 40px 20px; text-align: center; color: #ffffff; border-radius: 0 0 10px 10px;">
+        
+        <div style="margin-bottom: 25px;">
+          <p style="margin: 0 0 15px 0; font-size: 16px; font-weight: bold; font-family: Arial, sans-serif; letter-spacing: 1px;">FIND ME ON</p>
+          <div style="display: inline-block;">
+            <a href="https://www.linkedin.com/in/subbiah-muthu-m/" style="text-decoration: none; margin: 0 12px; display: inline-block;">
+              <img src="https://img.icons8.com/ios-filled/32/ffffff/linkedin.png" width="30" height="30" alt="LinkedIn" style="border:0; outline:none;">
+            </a>
+            <a href="https://github.com/subbiah-157" style="text-decoration: none; margin: 0 12px; display: inline-block;">
+              <img src="https://img.icons8.com/ios-filled/32/ffffff/github.png" width="30" height="30" alt="GitHub" style="border:0; outline:none;">
+            </a>
+            <a href="https://www.instagram.com/mr_vaathi_7?igsh=Z3B4OXljamk3a2Qx" style="text-decoration: none; margin: 0 12px; display: inline-block;">
+              <img src="https://img.icons8.com/ios-filled/32/ffffff/instagram-new.png" width="30" height="30" alt="Instagram" style="border:0; outline:none;">
+            </a>
+            <a href="https://www.facebook.com/mersal.subbiah?mibextid=ZbWKwL" style="text-decoration: none; margin: 0 12px; display: inline-block;">
+              <img src="https://img.icons8.com/ios-filled/32/ffffff/facebook-new.png" width="30" height="30" alt="Facebook" style="border:0; outline:none;">
+            </a>
+          </div>
+        </div>
+
+        <div style="font-family: Arial, sans-serif; font-size: 14px; opacity: 0.9; margin-bottom: 20px; font-style: italic;">
+          "Building the future, one line of code at a time."
+        </div>
+
+        <div style="border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px; font-family: Arial, sans-serif; font-size: 11px; opacity: 0.7; color: #cbd5e1;">
+          <p style="margin: 0;">© 2024 All Rights Reserved</p>
+          <p style="margin: 5px 0 0 0;">This email was sent from the portfolio contact form.</p>
+        </div>
+
+      </div>
+    `;
+
     // =========================================
     // ✅ EMAIL TO ADMIN
     // =========================================
@@ -43,57 +76,54 @@ export async function POST(req) {
       to: process.env.EMAIL_USER,
       subject: `New Contact Submission: ${subject}`,
       html: `
-      <div style="margin:0;padding:10px;background:#f3f4f6;">
-        <div style="max-width:600px;width:100%;margin:auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;">
+      <div style="margin:0;padding:10px;background:#f8fafc;">
+        <div style="max-width:600px;width:100%;margin:20px auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
           
           <!-- Header Banner -->
           <div style="width:100%; background:#0f172a;">
-            <img src="cid:mailheader" alt="Email Header" style="width:100%; height:auto; display:block;" />
+            <img src="https://subbiahportfolio.vercel.app/images/mailheader.png" 
+                 alt="Email Header" 
+                 style="width:100%; height:auto; display:block;" />
           </div>
 
           <!-- Body -->
-          <div style="padding:15px;font-family:Arial,sans-serif;color:#374151;">
+          <div style="padding:40px 30px;font-family: Arial, sans-serif;color:#1e293b;">
             
-            <table style="width:100%;border-collapse:collapse;font-size:14px;">
+            <h3 style="margin: 0 0 20px 0; color: #0f172a; font-size: 18px; border-bottom: 2px solid #3b82f6; display: inline-block; padding-bottom: 5px;">Contact Details</h3>
+
+            <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom: 30px;">
               <tr>
-                <td style="padding:8px;font-weight:bold;">Name</td>
-                <td style="padding:8px;">${name}</td>
-              </tr>
-              <tr style="background:#f9fafb;">
-                <td style="padding:8px;font-weight:bold;">Email</td>
-                <td style="padding:8px;">${email}</td>
+                <td style="padding:12px 0;font-weight:bold;color:#64748b;width:100px;">Name</td>
+                <td style="padding:12px 10px;color:#0f172a;background:#f8fafc;border-radius:4px;">${name}</td>
               </tr>
               <tr>
-                <td style="padding:8px;font-weight:bold;">Subject</td>
-                <td style="padding:8px;">${subject}</td>
+                <td style="padding:12px 0;font-weight:bold;color:#64748b;">Email</td>
+                <td style="padding:12px 10px;color:#0f172a;">${email}</td>
               </tr>
-              <tr style="background:#f9fafb;">
-                <td style="padding:8px;font-weight:bold;">Service</td>
-                <td style="padding:8px;">${service}</td>
+              <tr>
+                <td style="padding:12px 0;font-weight:bold;color:#64748b;">Subject</td>
+                <td style="padding:12px 10px;color:#0f172a;background:#f8fafc;border-radius:4px;">${subject}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px 0;font-weight:bold;color:#64748b;">Service</td>
+                <td style="padding:12px 10px;color:#0f172a;">${service}</td>
               </tr>
             </table>
 
-            <div style="margin-top:15px;">
-              <p style="font-weight:bold;margin-bottom:5px;">Message:</p>
-              <div style="background:#f3f4f6;padding:10px;border-radius:6px;">
+            <div style="margin-top:25px;">
+              <p style="font-weight:bold;color:#64748b;margin-bottom:10px;font-size: 14px;">MESSAGE CONTENT:</p>
+              <div style="background:#f1f5f9;padding:20px;border-radius:8px;color:#334155;line-height:1.6;border-left:4px solid #3b82f6;">
                 ${message}
               </div>
             </div>
 
           </div>
 
-          <!-- Footer -->
-          <div style="background:#f3f4f6;text-align:center;padding:10px;font-size:12px;color:#6b7280;">
-            Sent from portfolio contact form
-          </div>
+          ${footerHtml}
 
         </div>
       </div>
       `,
-      attachments: [{
-        path: path.join(process.cwd(), 'public', 'images', 'mailheader.png'),
-        cid: 'mailheader',
-      }],
     });
 
     // =========================================
@@ -102,64 +132,51 @@ export async function POST(req) {
     await transporter.sendMail({
       from: `"Portfolio" <${process.env.EMAIL_USER}>`,
       to: email,
-      subject: "We have received your message",
+      subject: "Message Received - Subbiah Portfolio",
       html: `
-      <div style="margin:0;padding:10px;background:#f3f4f6;">
-        <div style="max-width:600px;width:100%;margin:auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;">
+      <div style="margin:0;padding:10px;background:#f8fafc;">
+        <div style="max-width:600px;width:100%;margin:20px auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
           
           <!-- Header Banner -->
           <div style="width:100%; background:#0f172a;">
-            <img src="cid:mailheader" alt="Email Header" style="width:100%; height:auto; display:block;" />
+            <img src="https://subbiahportfolio.vercel.app/images/mailheader.png" 
+                 alt="Email Header" 
+                 style="width:100%; height:auto; display:block;" />
           </div>
 
           <!-- Body -->
-          <div style="padding:16px;font-family:Arial,sans-serif;color:#374151;font-size:14px;line-height:1.6;">
+          <div style="padding:40px 30px;font-family:Arial,sans-serif;color:#1e293b;font-size:15px;line-height:1.7;">
             
-            <p>Dear ${name},</p>
+            <p style="margin-top: 0;">Dear <strong>${name}</strong>,</p>
 
             <p>
-              Thank you for reaching out. We have successfully received your message.
+              Thank you for reaching out! I have received your inquiry regarding <strong>${service}</strong>.
             </p>
 
-            <!-- Table -->
-            <table style="width:100%;border-collapse:collapse;margin:15px 0;font-size:14px;">
-              <tr style="background:#f9fafb;">
-                <td style="padding:10px;font-weight:bold;width:120px;">Subject</td>
-                <td style="padding:10px;">${subject}</td>
-              </tr>
-              <tr>
-                <td style="padding:10px;font-weight:bold;">Service</td>
-                <td style="padding:10px;">${service}</td>
-              </tr>
-            </table>
 
             <p>
-              Our team will review your request and respond within 24 hours.
+              I will review your message and get back to you within 24 hours. In the meantime, feel free to explore my latest projects on GitHub or connect with me on LinkedIn.
             </p>
 
             <p>
-              If you have additional information, you may reply to this email.
+              If you have any urgent updates, you can simply reply to this email.
             </p>
 
-            <br/>
-
-            <p>Regards,</p>
-            <p><strong>Subbiah Muthu Murugan</strong></p>
+            <div style="margin-top: 35px; border-top: 1px solid #f1f5f9; padding-top: 20px;">
+              <p style="margin: 0; color: #64748b; font-size: 14px;">Regards,</p>
+              <p style="margin: 5px 0 0 0; color: #0f172a; font-weight: bold; font-size: 16px;">Subbiah Muthu Murugan</p>
+              <p style="margin: 0; color: #3b82f6; font-size: 13px; font-weight: 500;">Full Stack Developer</p>
+              <p style="margin: 5px 0 0 0; color: #64748b; font-size: 13px;">📞 <a href="tel:+919500483108" style="color: #64748b; text-decoration: none;">+91 9500483108</a></p>
+              <p style="margin: 2px 0 0 0; color: #3b82f6; font-size: 13px;"><a href="https://subbiahportfolio.vercel.app/" style="color: #3b82f6; text-decoration: none;">🌐 subbiahportfolio.vercel.app</a></p>
+            </div>
 
           </div>
 
-          <!-- Footer -->
-          <div style="background:#f3f4f6;text-align:center;padding:10px;font-size:12px;color:#6b7280;">
-            This is an automated response.
-          </div>
+          ${footerHtml}
 
         </div>
       </div>
       `,
-      attachments: [{
-        path: path.join(process.cwd(), 'public', 'images', 'mailheader.png'),
-        cid: 'mailheader',
-      }],
     });
 
     return Response.json({ success: true });

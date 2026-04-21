@@ -236,6 +236,44 @@
     font-size: 14px;
 }
 
+/* OUTCOME CONTAINER & BUTTON */
+.outcome-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.view-cert-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(99, 102, 241, 0.1);
+    color: #818cf8;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.view-cert-btn:hover {
+    background: rgba(99, 102, 241, 0.2);
+    color: white;
+    border-color: #6366f1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.cert-icon {
+    font-size: 12px;
+}
+
 /* RESPONSIVE DESIGN */
 @media (max-width: 850px) {
     .prof-exp-container {

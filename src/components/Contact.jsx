@@ -181,11 +181,18 @@ const Contact = () => {
     window.addEventListener("resize", computeLines);
     window.addEventListener("scroll", handleScroll);
 
+    const handleSelectService = (e) => {
+      const serviceTitle = e.detail;
+      setFormState(prev => ({ ...prev, service: serviceTitle }));
+    };
+    window.addEventListener("selectService", handleSelectService);
+
     return () => {
       obs.disconnect();
       clearTimeout(timer);
       window.removeEventListener("resize", computeLines);
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("selectService", handleSelectService);
     };
   }, []);
 

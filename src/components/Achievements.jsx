@@ -11,7 +11,8 @@ const CERTIFICATES = [
   { id: 4, image: "/images/sql.png" },
   { id: 5, image: "/images/java.png" },
   { id: 6, image: "/images/conf1.png" },
-  { id: 7, image: "/images/conf2.png" }
+  { id: 7, image: "/images/conf2.png" },
+  { id: 8, image: "/images/psb.png" },
 ];
 
 const CertCard = ({ cert, index, setSelectedImage, sliderRef }) => {

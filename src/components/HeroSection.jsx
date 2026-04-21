@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { FaLinkedin, FaGithub, FaTrophy, FaJava, FaReact, FaNodeJs, FaArrowRight, FaLayerGroup, FaInstagram, FaFacebookF, FaTwitter, FaEnvelope, FaChevronDown, FaDownload } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaTrophy, FaJava, FaReact, FaNodeJs, FaArrowRight, FaLayerGroup, FaInstagram, FaFacebookF, FaWhatsapp, FaEnvelope, FaChevronDown, FaDownload } from "react-icons/fa";
 import { SiLeetcode, SiMongodb, SiExpress, SiNextdotjs } from "react-icons/si";
 import { VscAzure } from "react-icons/vsc";
 import { motion } from "framer-motion";
@@ -21,6 +21,14 @@ export default function HeroSection() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    const handleScrollToProjects = (e) => {
+    e.preventDefault();
+    const section = document.getElementById("projects");
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+    }
+};
+
     return (
         <section id="home" className="hero">
             <div className="container">
@@ -38,7 +46,7 @@ export default function HeroSection() {
                             <span className="hero-intro">Hello, I'm</span>
                             <h1 className="hero-name">Subbiah <br /> Muthu Murugan</h1>
                             <h2 className="hero-role">
-                                <span className="role-gradient">Full Stack Developer</span>
+                                <span className="role-gradient">AI-Powered Full Stack Developer</span>
                             </h2>
                         </div>
 
@@ -48,11 +56,11 @@ export default function HeroSection() {
                         </p>
 
                         <div className="hero-actions">
-                            <a href="#projects" className="btn-primary">
+                            <a href="" onClick={handleScrollToProjects} className="btn-primary">
                                 View Work
                                 <FaArrowRight />
                             </a>
-                            <a href="/resume.pdf" className="btn-secondary" target="_blank">
+                            <a href="/resume" className="btn-secondary" target="_blank">
                                 Download CV
                                 <FaDownload />
                             </a>
@@ -114,7 +122,7 @@ export default function HeroSection() {
                     <a href="mailto:subbiahmuthu397@gmail.com" className="side-social-link" title="Gmail"><FaEnvelope /></a>
                     <a href="https://www.instagram.com/mr_vaathi_7?igsh=Z3B4OXljamk3a2Qx" className="side-social-link" title="Instagram" target="_blank" rel="noopener noreferrer"><FaInstagram /></a>
                     <a href="https://www.facebook.com/mersal.subbiah?mibextid=ZbWKwL" className="side-social-link" title="Facebook" target="_blank" rel="noopener noreferrer"><FaFacebookF /></a>
-                    <a href="https://twitter.com" className="side-social-link" title="Twitter" target="_blank" rel="noopener noreferrer"><FaTwitter /></a>
+                    <a href="https://wa.me/919500483108" className="side-social-link" title="WhatsApp" target="_blank" rel="noopener noreferrer"><FaWhatsapp /></a>
                 </div>
                 <div
                     className="side-social-line"

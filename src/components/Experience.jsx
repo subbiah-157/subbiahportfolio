@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { FaCalendarAlt, FaStar, FaCheckCircle } from "react-icons/fa";
+import { FaCalendarAlt, FaStar, FaCheckCircle, FaExternalLinkAlt } from "react-icons/fa";
 import { motion } from "framer-motion";
 import "./Experience.css";
 
@@ -43,7 +43,7 @@ export default function Experience() {
               <div className="prof-exp-meta">
                 <span className="phase-badge">GROWTH PHASE</span>
                 <h3>Associate System Engineer</h3>
-                <span className="company-name">Devopstrio · Full-time · <span className="duration-badge">9 Months Exp</span></span>
+                <span className="company-name">Devopstrio · Full-time · <span className="duration-badge">10 Months Exp</span></span>
               </div>
 
               <div className="prof-exp-body">
@@ -59,8 +59,10 @@ export default function Experience() {
                   <li><FaCheckCircle className="check-icon" /> Team collaboration and reliable deliverables</li>
                 </ul>
 
-                <div className="outcome-pill">
-                  <FaStar className="star-icon" /> Outcome: Growing as a full-stack developer in production environments.
+                <div className="outcome-container">
+                  <div className="outcome-pill">
+                    <FaStar className="star-icon" /> Outcome: Growing as a full-stack developer in production environments.
+                  </div>
                 </div>
               </div>
             </div>
@@ -97,8 +99,18 @@ export default function Experience() {
                   <li><FaCheckCircle className="check-icon" /> Strengthened real-world problem solving</li>
                 </ul>
 
-                <div className="outcome-pill">
-                  <FaStar className="star-icon" /> Outcome: Successfully completed project-based certification.
+                <div className="outcome-container">
+                  <div className="outcome-pill">
+                    <FaStar className="star-icon" /> Outcome: Successfully completed project-based certification.
+                  </div>
+                  <a 
+                    href="/images/awiitern.pdf" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="view-cert-btn"
+                  >
+                    View Certificate <FaExternalLinkAlt className="cert-icon" />
+                  </a>
                 </div>
               </div>
             </div>

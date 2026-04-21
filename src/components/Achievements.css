@@ -3,7 +3,7 @@
    ============================================================ */
 
 .achievements-section {
-  padding: 50px 0;
+  padding: 40px 0 10px;
   color: #e2e8f0;
   overflow: hidden;
   position: relative;
@@ -57,7 +57,7 @@
 /* ── Header ────────────────────────────────────────────── */
 .achievements-header {
   text-align: center;
-  margin-bottom: 70px;
+  margin-bottom: 40px;
   z-index: 10;
 }
 
@@ -100,7 +100,7 @@
   align-items: center;
   gap: 15px;
   z-index: 10;
-  margin-bottom: 60px;
+  margin-bottom: 20px;
 }
 
 .achievements-slider-container {
@@ -133,7 +133,7 @@
 .achievements-slider {
   display: flex;
   gap: 50px;
-  padding: 60px 0;
+  padding: 40px 0;
   overflow-x: auto;
   scroll-behavior: auto; /* Handled by JS for smooth linear motion */
   scrollbar-width: none;
@@ -432,7 +432,7 @@
 
   .achievements-slider {
     gap: 20px;
-    padding: 30px 0;
+    padding: 20px 0;
   }
 
   .achievements-content {
@@ -442,7 +442,7 @@
 
 @media (max-width: 600px) {
   .achievements-section {
-    padding: 60px 0;
+    padding: 40px 0;
   }
 
   .cert-card {

@@ -6,6 +6,7 @@ import Skills from "../components/Skills";
 import DevelopmentProcess from "../components/DevelopmentProcess";
 import Achievements from "../components/Achievements";
 import Projects from "../components/Projects";
+import Services from "../components/Services";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
@@ -20,8 +21,9 @@ export default function Home() {
         <Experience />
         <Skills />
         <DevelopmentProcess />
+        <Projects />
+        <Services />
         <Achievements />
-        {/* <Projects /> */}
         <Contact />
         <Footer />
       </main>

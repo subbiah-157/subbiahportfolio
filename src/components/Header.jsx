@@ -58,7 +58,7 @@ export default function Header() {
             {navLinks.map((link) => (
               <a
                 key={link}
-                href={`#${link.toLowerCase()}`}
+                href={`${link.toLowerCase()}`}
                 onClick={(e) => handleNavClick(link.toLowerCase(), e)}
               >
                 {link}
@@ -86,7 +86,7 @@ export default function Header() {
             {navLinks.map((link) => (
               <a
                 key={link}
-                href={`#${link.toLowerCase()}`}
+                href={`${link.toLowerCase()}`}
                 onClick={(e) => {
                   handleNavClick(link.toLowerCase(), e);
                   setMenuOpen(false); // Close menu on click

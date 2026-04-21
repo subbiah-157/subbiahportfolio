@@ -8,7 +8,7 @@ import {
   FaLinkedinIn,
   FaTrophy,
   FaEnvelope,
-  FaXTwitter
+  FaWhatsapp
 } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
 
@@ -38,7 +38,7 @@ const Footer = () => {
     { icon: <FaTrophy />, url: "https://www.skillrack.com/faces/resume.xhtml?id=374268&key=8f2a5f4f28365423f4a995aaf86d403c1d496682", name: "Skillrack" },
     { icon: <FaGithub />, url: "https://github.com/subbiah-157", name: "GitHub" },
     { icon: <FaLinkedinIn />, url: "https://www.linkedin.com/in/subbiah-muthu-m/", name: "LinkedIn" },
-    { icon: <FaXTwitter />, url: "https://twitter.com", name: "Twitter" },
+    { icon: <FaWhatsapp />, url: "https://wa.me/919500483108", name: "WhatsApp" },
     { icon: <FaEnvelope />, url: "mailto:subbiahmuthu397@gmail.com", name: "Email" }
   ];
 
