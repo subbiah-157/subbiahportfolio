@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 
 export default function ResumePage() {
     const [url, setUrl] = useState(null);
@@ -11,7 +12,7 @@ export default function ResumePage() {
                 const res = await fetch("/api/resume/view");
 
                 if (!res.ok) {
-                    alert("No resume found");
+                    toast.error("No resume found");
                     return;
                 }
 
@@ -21,18 +22,27 @@ export default function ResumePage() {
                 setUrl(fileUrl);
             } catch (err) {
                 console.error(err);
+                toast.error("Failed to load resume");
             }
         };
 
         loadResume();
     }, []);
 
-    if (!url) return <p style={{ padding: 20 }}>Loading resume...</p>;
+    if (!url) return (
+        <div style={{ padding: 20 }}>
+            <Toaster position="top-right" />
+            <p>Loading resume...</p>
+        </div>
+    );
 
     return (
-        <iframe
-            src={url}
-            style={{ width: "100%", height: "100vh", border: "none" }}
-        />
+        <>
+            <Toaster position="top-right" />
+            <iframe
+                src={url}
+                style={{ width: "100%", height: "100vh", border: "none" }}
+            />
+        </>
     );
-}
+}
