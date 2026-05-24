@@ -46,13 +46,12 @@ export default function HeroSection() {
                             <span className="hero-intro">Hello, I'm</span>
                             <h1 className="hero-name">Subbiah <br /> Muthu Murugan</h1>
                             <h2 className="hero-role">
-                                <span className="role-gradient">Software Engineer</span>
+                                <span className="role-gradient">Software Engineer & Developer</span>
                             </h2>
                         </div>
 
                         <p className="hero-description">
-                            I build scalable, high-performance AI-Driven web & mobile applications with modern technologies,
-                            focusing on clean UI and seamless user experience.
+                            I build scalable, AI-driven web and mobile applications using modern technologies with seamless, intelligent user experiences.
                         </p>
 
                         <div className="hero-actions">
