@@ -43,7 +43,7 @@ export default function Experience() {
               <div className="prof-exp-meta">
                 <span className="phase-badge">GROWTH PHASE</span>
                 <h3>Associate System Engineer</h3>
-                <span className="company-name">Devopstrio · Full-time · <span className="duration-badge">10 Months Exp</span></span>
+                <span className="company-name">Devopstrio · Full-time · <span className="duration-badge">11 Months Exp</span></span>
               </div>
 
               <div className="prof-exp-body">
