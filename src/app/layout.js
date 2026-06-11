@@ -31,8 +31,6 @@ export const metadata = {
     "Generative AI Developer",
     "Machine Learning Engineer",
     "Prompt Engineer",
-    "AI Application Developer",
-
     "Full Stack Developer",
     "Java Full Stack Developer",
     "Software Engineer",
@@ -40,83 +38,14 @@ export const metadata = {
     "Web Developer",
     "Frontend Developer",
     "Backend Developer",
-
     "Java Developer",
     "Spring Boot Developer",
     "React Developer",
     "Next.js Developer",
     "Node.js Developer",
-    "JavaScript Developer",
     "MongoDB Developer",
     "MySQL Developer",
-    "REST API Developer",
-
-    "Mobile App Developer",
-    "Android Developer",
-
-    "Cloud Developer",
     "Azure Developer",
-    "Azure Architect",
-    "Cloud Solutions Architect",
-    "Microsoft Azure",
-
-    "DevOps Engineer",
-    "SaaS Developer",
-    "MERN Stack Developer",
-
-    "Portfolio Website",
-    "Developer Portfolio",
-    "Software Engineer Portfolio",
-    "Full Stack Developer Portfolio",
-    "Java Developer Portfolio",
-
-    "Developer in Chennai",
-    "Software Developer in Chennai",
-    "Full Stack Developer in Chennai",
-    "AI Developer in Chennai",
-    "Java Developer in Chennai",
-
-    "Developer in Coimbatore",
-    "Software Developer in Coimbatore",
-    "Full Stack Developer in Coimbatore",
-    "AI Developer in Coimbatore",
-
-    "Developer in Madurai",
-    "Software Developer in Madurai",
-    "Full Stack Developer in Madurai",
-
-    "Developer in Trichy",
-    "Software Developer in Trichy",
-    "Full Stack Developer in Trichy",
-
-    "Developer in Thoothukudi",
-    "Software Developer in Thoothukudi",
-
-    "Developer in Kovilpatti",
-    "Software Developer in Kovilpatti",
-
-    "Developer in Tamil Nadu",
-    "Software Engineer in Tamil Nadu",
-    "AI Engineer in Tamil Nadu",
-
-    "Hire Full Stack Developer",
-    "Hire Java Developer",
-    "Hire AI Developer",
-    "Hire React Developer",
-    "Hire Web Developer",
-    "Hire Software Engineer",
-
-    "Java",
-    "Spring Boot",
-    "React",
-    "Next.js",
-    "Node.js",
-    "MongoDB",
-    "MySQL",
-    "JavaScript",
-    "HTML",
-    "CSS",
-    "Bootstrap",
     "Cloud Computing",
     "Artificial Intelligence",
     "Machine Learning",
@@ -125,7 +54,7 @@ export const metadata = {
   authors: [
     {
       name: "Subbiah Muthu M",
-      url: "https://subbiahportfolio.vercel.app",
+      url: "https://subbiahportfolio.vercel.app/",
     },
   ],
 
@@ -135,7 +64,6 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
-    nocache: false,
     googleBot: {
       index: true,
       follow: true,
@@ -147,17 +75,15 @@ export const metadata = {
   },
 
   alternates: {
-    canonical: "https://subbiahportfolio.vercel.app",
+    canonical: "https://subbiahportfolio.vercel.app/",
   },
 
   openGraph: {
     title: "Subbiah Muthu M | AI-Powered Full Stack Developer",
     description:
-      "Portfolio showcasing AI, Java, Spring Boot, React, Next.js, Azure, Cloud Computing, Mobile App Development, and Enterprise Software Engineering projects.",
-
-    url: "https://subbiahportfolio.vercel.app",
+      "Portfolio showcasing AI, Java, Spring Boot, React, Next.js, Azure, Cloud Computing and Software Engineering projects.",
+    url: "https://subbiahportfolio.vercel.app/",
     siteName: "Subbiah Portfolio",
-
     images: [
       {
         url: "/images/logo.png",
@@ -166,7 +92,6 @@ export const metadata = {
         alt: "Subbiah Muthu M Portfolio",
       },
     ],
-
     locale: "en_US",
     type: "website",
   },
@@ -175,14 +100,14 @@ export const metadata = {
     card: "summary_large_image",
     title: "Subbiah Muthu M | AI-Powered Full Stack Developer",
     description:
-      "AI Engineer, Full Stack Developer, Java Developer, Azure Developer, Web Developer and Software Engineer.",
+      "AI Engineer, Full Stack Developer, Java Developer, Azure Developer and Software Engineer.",
     images: ["/images/logo.png"],
   },
 
   icons: {
-    icon: "/images/logo.png",
-    shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
   },
 
   verification: {
@@ -193,12 +118,34 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Subbiah Muthu M",
+    url: "https://subbiahportfolio.vercel.app/",
+    image: "https://subbiahportfolio.vercel.app/images/logo.png",
+    jobTitle: "AI-Powered Full Stack Developer",
+    description:
+      "AI-Powered Full Stack Developer specializing in Java, Spring Boot, React, Next.js, Node.js, MongoDB, Azure and Cloud Computing.",
+    sameAs: [
+      "https://github.com/subbiah-157",
+      "https://www.linkedin.com/in/subbiah-muthu-m",
+      "https://leetcode.com/u/SubbiahMuthu/"
+    ],
+  };
+
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-full flex flex-col">
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personSchema),
+          }}
+        />
         {children}
       </body>
     </html>
