@@ -170,16 +170,23 @@ const Contact = () => {
     );
     if (sectionRef.current) obs.observe(sectionRef.current);
 
+    let ticking = false;
     const handleScroll = () => {
-        const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const currentScroll = window.scrollY;
-        const scrollPercentage = (currentScroll / totalScroll) * 100;
-        setScrollProgress(scrollPercentage);
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const currentScroll = window.scrollY;
+                const scrollPercentage = totalScroll > 0 ? (currentScroll / totalScroll) * 100 : 0;
+                setScrollProgress((prev) => (Math.abs(prev - scrollPercentage) > 0.5 ? scrollPercentage : prev));
+                ticking = false;
+            });
+            ticking = true;
+        }
     };
 
     const timer = setTimeout(computeLines, 500);
-    window.addEventListener("resize", computeLines);
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("resize", computeLines, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     const handleSelectService = (e) => {
       const serviceTitle = e.detail;
@@ -197,7 +204,11 @@ const Contact = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.lenis) {
+      window.lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const buildPath = ({ x1, y1, x2, y2, row }) => {
@@ -330,9 +341,9 @@ const Contact = () => {
     >
       <motion.div
         className="contact-motion-wrapper"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.1 }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <div className="contact-header">

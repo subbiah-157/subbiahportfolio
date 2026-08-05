@@ -1,124 +1,275 @@
 "use client";
-import React from "react";
-import { FaCalendarAlt, FaStar, FaCheckCircle, FaExternalLinkAlt } from "react-icons/fa";
+import React, { useState, useEffect } from "react";
+import { FaStar, FaCheckCircle, FaExternalLinkAlt, FaTrophy, FaAward, FaTimes, FaCertificate } from "react-icons/fa";
 import { motion } from "framer-motion";
 import "./Experience.css";
 
 export default function Experience() {
+  const [selectedImage, setSelectedImage] = useState(null);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "//cdn.credly.com/assets/utilities/embed.js";
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
+  }, []);
+
+  const experiences = [
+    {
+      id: "freelancing",
+      periodTag: "Present",
+      periodDate: "April 2026 – Present",
+      phaseBadge: "SOLUTIONS PHASE",
+      role: "Freelancer",
+      company: "Auraphoenix",
+      type: "Self-Employed / Independent",
+      durationBadge: "Present",
+      summary:
+        "Architected and delivered custom web applications, responsive client platforms, and high-performance UI solutions tailored to unique business specifications.",
+      highlights: [
+        "End-to-end MERN & Next.js web application architecture",
+        "Custom API integrations, database design & dynamic UI development",
+        "Client requirement analysis, agile delivery & milestone management",
+        "Performance optimization, SEO setup, and cloud hosting deployment",
+      ],
+      outcome: "Successfully delivered 100% responsive, high-performance web applications.",
+      certUrl: null,
+      certUrl2: null,
+    },
+    {
+      id: "devopstrio",
+      periodTag: "2025 – 2026",
+      periodDate: "Aug 2025 – July 2026",
+      phaseBadge: "PRODUCTION PHASE",
+      role: "Associate System Engineer",
+      company: "Devopstrio",
+      type: "Full-time",
+      durationBadge: "1 Year Exp",
+      summary:
+        "Engineered scalable, AI-based applications across both web and mobile platforms while integrating cloud infrastructure and enterprise workflows in a collaborative production environment.",
+      highlights: [
+        "Architected & developed AI-based applications for both web and mobile platforms",
+        "Integrated intelligent AI models, APIs, and automated workflows into live apps",
+        "Azure-based cloud deployment, CI/CD pipelines, and high-performance backend systems",
+        "Cross-functional team collaboration delivering robust web & mobile AI solutions",
+      ],
+      outcome: "Successfully delivered AI-driven web and mobile applications in production.",
+      certUrl: null,
+      certUrl2: null,
+      profileImage: "/images/Subbiah_Muthu.M.png",
+      achievements: [
+        { id: 1, img: "/images/award1.jpg", title: "Recognition & Quality Champion Award" },
+        { id: 2, img: "/images/award2.jpg", title: "Project Excellence Recognition" },
+        {
+          id: 3,
+          type: "credly",
+          badgeId: "807165d2-6686-4469-8e52-1d3c0c9a306e",
+          title: "Microsoft AI Skills Fest 2026 Badge",
+        },
+      ],
+    },
+    {
+      id: "internship",
+      periodTag: "2023",
+      periodDate: "June 2023 – July 2023",
+      phaseBadge: "FOUNDATION PHASE",
+      role: "Frontend Development Intern",
+      company: "IBM SkillsBuild & AICTE",
+      type: "Internship",
+      durationBadge: "6 Weeks",
+      summary:
+        "Gained hands-on practical web development experience building responsive frontend applications and mastering component architectures.",
+      highlights: [
+        "Built responsive web applications including Netflix Clone & web tools",
+        "Mastered modern layout, component architectures, and styling workflows",
+        "Strengthened practical problem-solving in real-world frontend dev",
+        "Earned official AICTE & IBM SkillsBuild project-based certifications",
+      ],
+      outcome: "Successfully completed project-based internship and earned dual certifications.",
+      certUrl: "/images/awiitern.pdf",
+      certUrl2: null,
+    },
+  ];
+
   return (
     <section id="experience" className="prof-exp-section">
       <motion.div
         className="experience-motion-wrapper"
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <div className="prof-exp-container">
-        
-        {/* HEADER */}
-        <div className="prof-exp-header">
-          <span className="prof-exp-subtitle">MY JOURNEY</span>
-          <h2 className="prof-exp-title">
-            Professional <span>Experience</span>
-          </h2>
-        </div>
-
-        {/* PERIOD-BASED TIMELINE */}
-        <div className="prof-exp-timeline">
-
-          {/* ITEM 1 - GROWTH PHASE */}
-          <div className="prof-exp-item">
-            <div className="prof-exp-period">
-              <span className="period-tag">Present</span>
-              <span className="period-date">Aug 2025</span>
-            </div>
-            
-            <div className="prof-exp-marker">
-              <div className="marker-dot"></div>
-              <div className="marker-line"></div>
-            </div>
-
-            <div className="prof-exp-content">
-              <div className="prof-exp-meta">
-                <span className="phase-badge">GROWTH PHASE</span>
-                <h3>Associate System Engineer</h3>
-                <span className="company-name">Devopstrio · Full-time · <span className="duration-badge">11 Months Exp</span></span>
-              </div>
-
-              <div className="prof-exp-body">
-                <p className="summary-text">
-                  Developing scalable applications while mastering modern technologies 
-                  in a collaborative production environment.
-                </p>
-                
-                <ul className="details-list">
-                  <li><FaCheckCircle className="check-icon" /> Building scalable, production-ready solutions</li>
-                  <li><FaCheckCircle className="check-icon" /> Mastering evolving full-stack technologies</li>
-                  <li><FaCheckCircle className="check-icon" /> Azure-based cloud deployment and data management</li>
-                  <li><FaCheckCircle className="check-icon" /> Team collaboration and reliable deliverables</li>
-                </ul>
-
-                <div className="outcome-container">
-                  <div className="outcome-pill">
-                    <FaStar className="star-icon" /> Outcome: Growing as a full-stack developer in production environments.
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* HEADER */}
+          <div className="prof-exp-header">
+            <span className="prof-exp-subtitle">MY JOURNEY</span>
+            <h2 className="prof-exp-title">
+              Professional <span>Experience</span>
+            </h2>
           </div>
 
-          {/* ITEM 2 - FOUNDATION PHASE */}
-          <div className="prof-exp-item">
-            <div className="prof-exp-period">
-              <span className="period-tag">2023</span>
-              <span className="period-date">June – July</span>
-            </div>
-            
-            <div className="prof-exp-marker">
-              <div className="marker-dot"></div>
-              <div className="marker-line"></div>
-            </div>
+          {/* PERIOD-BASED TIMELINE */}
+          <div className="prof-exp-timeline">
+            {experiences.map((exp) => {
+              const hasRightSideImage = !!exp.profileImage;
+              const hasAchievements = exp.achievements && exp.achievements.length > 0;
 
-            <div className="prof-exp-content">
-              <div className="prof-exp-meta">
-                <span className="phase-badge">FOUNDATION PHASE</span>
-                <h3>Frontend Development Intern</h3>
-                <span className="company-name">IBM SkillsBuild · Internship · <span className="duration-badge">6 Weeks</span></span>
-              </div>
-
-              <div className="prof-exp-body">
-                <p className="summary-text">
-                  Built a strong foundation in web development through structured learning 
-                  and real-world project implementation.
-                </p>
-                
-                <ul className="details-list">
-                  <li><FaCheckCircle className="check-icon" /> Built responsive Netflix clone project</li>
-                  <li><FaCheckCircle className="check-icon" /> Mastered core layout and styling workflows</li>
-                  <li><FaCheckCircle className="check-icon" /> Strengthened real-world problem solving</li>
-                </ul>
-
-                <div className="outcome-container">
-                  <div className="outcome-pill">
-                    <FaStar className="star-icon" /> Outcome: Successfully completed project-based certification.
+              return (
+                <div className="prof-exp-item" key={exp.id}>
+                  <div className="prof-exp-period">
+                    <span className="period-tag">{exp.periodTag}</span>
+                    <span className="period-date">{exp.periodDate}</span>
                   </div>
-                  <a 
-                    href="/images/awiitern.pdf" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="view-cert-btn"
-                  >
-                    View Certificate <FaExternalLinkAlt className="cert-icon" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
 
+                  <div className="prof-exp-marker">
+                    <div className="marker-dot"></div>
+                    <div className="marker-line"></div>
+                  </div>
+
+                  <div className="prof-exp-content">
+                    <div className="prof-exp-meta">
+                      <span className="phase-badge">{exp.phaseBadge}</span>
+                      <h3>{exp.role}</h3>
+                      <span className="company-name">
+                        {exp.company} · {exp.type} ·{" "}
+                        <span className="duration-badge">{exp.durationBadge}</span>
+                      </span>
+                    </div>
+
+                    <div className={`prof-exp-body ${hasRightSideImage ? "has-split-layout" : ""}`}>
+                      {/* LEFT COLUMN CONTENT */}
+                      <div className="prof-exp-left-col">
+                        <p className="summary-text">{exp.summary}</p>
+
+                        <ul className="details-list">
+                          {exp.highlights.map((item, idx) => (
+                            <li key={idx}>
+                              <FaCheckCircle className="check-icon" /> {item}
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="outcome-container">
+                          <div className="outcome-pill">
+                            <FaStar className="star-icon" /> Outcome: {exp.outcome}
+                          </div>
+                          {exp.certUrl && (
+                            <div className="cert-buttons-group">
+                              <a
+                                href={exp.certUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="view-cert-btn"
+                              >
+                                View Certificate <FaExternalLinkAlt className="cert-icon" />
+                              </a>
+                              {exp.certUrl2 && (
+                                <a
+                                  href={exp.certUrl2}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="view-cert-btn"
+                                >
+                                  AICTE Cert <FaExternalLinkAlt className="cert-icon" />
+                                </a>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* RIGHT COLUMN CONTENT (CLEAN PROFILE PHOTO WITH CERTIFIED BADGE) */}
+                      {hasRightSideImage && (
+                        <div className="prof-exp-right-col">
+                          <div
+                            className="prof-exp-clean-profile"
+                            onClick={() => setSelectedImage({ img: exp.profileImage, title: "Subbiah Muthu Murugan - AI Fullstack Developer" })}
+                            title="Click to view full photo"
+                          >
+                            <div className="profile-certified-badge">
+                              <FaCertificate className="certified-icon" /> Certified
+                            </div>
+                            <img
+                              src={exp.profileImage}
+                              alt="Subbiah Muthu Murugan"
+                              className="clean-profile-img"
+                            />
+                            <div className="clean-profile-label">
+                              <span className="clean-profile-name">Subbiah Muthu Murugan</span>
+                              <span className="clean-profile-role">AI Fullstack Developer</span>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* BOTTOM ACHIEVEMENTS & HONORS (MOVED BELOW OUTCOME) */}
+                    {hasAchievements && (
+                      <div className="prof-exp-achievements-bottom">
+                        <h4 className="achievements-title">
+                          <FaTrophy className="trophy-icon" /> Achievements & Recognition
+                        </h4>
+                        <div className="awards-grid-bottom">
+                          {exp.achievements.map((award) =>
+                            award.type === "credly" ? (
+                              <div key={award.id} className="award-card-full credly-award-card">
+                                <div className="credly-embed-wrapper">
+                                  <div
+                                    data-iframe-width="150"
+                                    data-iframe-height="270"
+                                    data-share-badge-id={award.badgeId}
+                                    data-share-badge-host="https://www.credly.com"
+                                  ></div>
+                                </div>
+                                <span className="award-card-title">{award.title}</span>
+                              </div>
+                            ) : (
+                              <div
+                                key={award.id}
+                                className="award-card-full"
+                                onClick={() => setSelectedImage({ img: award.img, title: award.title })}
+                                title={`Click to view ${award.title}`}
+                              >
+                                <div className="award-img-wrapper-full">
+                                  <img src={award.img} alt={award.title} className="award-img-full" />
+                                  <div className="award-hover-overlay">
+                                    <FaAward className="award-hover-icon" />
+                                  </div>
+                                </div>
+                                <span className="award-card-title">{award.title}</span>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
       </motion.div>
+
+      {/* LIGHTBOX MODAL OVERLAY */}
+      {selectedImage && (
+        <div className="img-modal-overlay" onClick={() => setSelectedImage(null)}>
+          <div className="img-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="img-modal-close" onClick={() => setSelectedImage(null)}>
+              <FaTimes />
+            </button>
+            <img src={selectedImage.img} alt={selectedImage.title} className="img-modal-preview" />
+            <p className="img-modal-caption">{selectedImage.title}</p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

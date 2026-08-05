@@ -76,8 +76,9 @@
   font-family: 'Inter', system-ui, sans-serif;
 }
 
-.nav a:hover {
-  color: white;
+.nav a:hover,
+.nav a.active {
+  color: #ffffff;
 }
 
 .nav a::after {
@@ -87,13 +88,16 @@
   left: 50%;
   width: 0;
   height: 2px;
-  background: #6366f1;
-  transition: 0.3s;
+  background: linear-gradient(90deg, #6366f1, #c084fc);
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   transform: translateX(-50%);
+  border-radius: 2px;
 }
 
-.nav a:hover::after {
+.nav a:hover::after,
+.nav a.active::after {
   width: 100%;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.8);
 }
 
 /* BUTTON RIGHT */

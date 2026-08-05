@@ -13,7 +13,7 @@ export default function AboutMe() {
         {/* LEFT - STORY & CONTACT */}
         <motion.div
           className="about-left"
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -53,7 +53,7 @@ export default function AboutMe() {
         {/* RIGHT - EDUCATION JOURNEY */}
         <motion.div
           className="about-right"
-          initial={{ opacity: 0, x: 50 }}
+          initial={{ opacity: 0, x: 60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.8, ease: "easeOut" }}

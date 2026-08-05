@@ -149,6 +149,14 @@ export default function ProjectManager({ user }) {
     }
   };
 
+  const handleRemoveImage = () => {
+    setProjectImage(null);
+    setImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   // ✅ ADD PROJECT
   const addProject = async () => {
     if (!user?._id) {
@@ -544,24 +552,47 @@ export default function ProjectManager({ user }) {
             </div>
 
             <div className="pm-upload-section">
-              <div className="pm-image-preview">
-                {imagePreview ? (
-                  <img src={imagePreview} alt="Preview" />
-                ) : (
-                  <FaCloudUploadAlt style={{ fontSize: '40px', opacity: 0.2 }} />
+              <div className="pm-image-preview-wrapper">
+                <div className="pm-image-preview">
+                  {imagePreview ? (
+                    <img src={imagePreview} alt="Preview" />
+                  ) : (
+                    <FaCloudUploadAlt style={{ fontSize: '40px', opacity: 0.2 }} />
+                  )}
+                </div>
+                {imagePreview && (
+                  <button 
+                    type="button"
+                    className="pm-remove-preview-badge" 
+                    onClick={handleRemoveImage}
+                    title="Remove image preview"
+                  >
+                    <FaTimes />
+                  </button>
                 )}
               </div>
               <div className="pm-upload-controls">
-                <label className="pm-file-label">
-                  <FaCloudUploadAlt /> {editId ? "Change Project Image" : "Upload Project Image"}
-                  <input 
-                    type="file" 
-                    ref={fileInputRef}
-                    onChange={handleImageChange} 
-                    style={{ display: 'none' }}
-                    accept="image/*"
-                  />
-                </label>
+                <div className="pm-upload-buttons-row">
+                  <label className="pm-file-label">
+                    <FaCloudUploadAlt /> {editId ? "Change Project Image" : "Upload Project Image"}
+                    <input 
+                      type="file" 
+                      ref={fileInputRef}
+                      onChange={handleImageChange} 
+                      style={{ display: 'none' }}
+                      accept="image/*"
+                    />
+                  </label>
+                  {imagePreview && (
+                    <button 
+                      type="button" 
+                      className="pm-remove-image-btn" 
+                      onClick={handleRemoveImage}
+                    >
+                      <FaTrash /> Remove Image
+                    </button>
+                  )}
+                </div>
                 <span className="pm-file-info">
                   {projectImage ? projectImage.name : "Recommended size: 1280x720px (JPG, PNG)"}
                 </span>

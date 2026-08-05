@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState, useRef } from "react";
 import "./Achievements.css";
-import { motion, useAnimation, useInView, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { FaChevronLeft, FaChevronRight, FaExpand, FaTimes } from "react-icons/fa";
 
 const CERTIFICATES = [
@@ -15,39 +15,23 @@ const CERTIFICATES = [
   { id: 8, image: "/images/psb.png" },
 ];
 
-const CertCard = ({ cert, index, setSelectedImage, sliderRef }) => {
-  const cardRef = useRef(null);
-  const { scrollXProgress } = useScroll({
-    container: sliderRef,
-    target: cardRef,
-    axis: "x",
-    offset: ["start end", "end start"]
-  });
-
-  // Center is roughly 0.5 in the viewport. 
-  // We want max scale at 0.5, and min at 0 and 1.
-  const scale = useTransform(scrollXProgress, [0, 0.5, 1], [0.85, 1.1, 0.85]);
-  const y = useTransform(scrollXProgress, [0, 0.5, 1], [20, -20, 20]);
-  const opacity = useTransform(scrollXProgress, [0, 0.2, 0.5, 0.8, 1], [0.4, 0.8, 1, 0.8, 0.4]);
-  const glowOpacity = useTransform(scrollXProgress, [0.3, 0.5, 0.7], [0, 1, 0]);
-
+const CertCard = ({ cert, setSelectedImage }) => {
   return (
     <motion.div
-      ref={cardRef}
       className="cert-card"
-      style={{ scale, y, opacity }}
-      whileHover={{ scale: 1.15, zIndex: 50 }}
+      whileHover={{ scale: 1.08, y: -8, zIndex: 50 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
       onClick={() => setSelectedImage(cert.image)}
     >
       <div className="cert-image-wrapper">
-        <img src={cert.image} alt="Certificate" className="cert-image" />
+        <img src={cert.image} alt="Certificate" className="cert-image" loading="lazy" />
         <div className="cert-overlay">
           <div className="cert-hover-icon">
             <FaExpand />
           </div>
         </div>
       </div>
-      <motion.div className="card-glow" style={{ opacity: glowOpacity }} />
+      <div className="card-glow" />
       <div className="card-border" />
     </motion.div>
   );
@@ -57,10 +41,14 @@ const Achievements = () => {
   const [particles, setParticles] = useState([]);
   const [selectedImage, setSelectedImage] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [isScrollingWindow, setIsScrollingWindow] = useState(false);
+
   const sliderRef = useRef(null);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
-    const generated = Array.from({ length: 15 }, (_, i) => ({
+    const generated = Array.from({ length: 12 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
@@ -70,26 +58,60 @@ const Achievements = () => {
     }));
     setParticles(generated);
   }, []);
-  
+
+  // Check section visibility in viewport
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Pause horizontal scroll during active page vertical scrolling for max FPS
+  useEffect(() => {
+    let scrollTimeout;
+    const handleWindowScroll = () => {
+      setIsScrollingWindow(true);
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        setIsScrollingWindow(false);
+      }, 150);
+    };
+
+    window.addEventListener("scroll", handleWindowScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleWindowScroll);
+      clearTimeout(scrollTimeout);
+    };
+  }, []);
+
   useEffect(() => {
     let animationFrameId;
-    
+
     const animate = () => {
-      if (!isPaused && sliderRef.current) {
+      if (!isPaused && isInView && !isScrollingWindow && sliderRef.current) {
         const slider = sliderRef.current;
-        slider.scrollLeft += 2.2; // Increased speed for smoother continuous motion
-        
+        slider.scrollLeft += 1.5;
+
         const { scrollLeft, scrollWidth, clientWidth } = slider;
         if (scrollLeft + clientWidth >= scrollWidth - 5) {
-          slider.scrollLeft = 1; // Seamless loop reset
+          slider.scrollLeft = 1;
         }
       }
       animationFrameId = requestAnimationFrame(animate);
     };
-    
+
     animationFrameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationFrameId);
-  }, [isPaused]);
+  }, [isPaused, isInView, isScrollingWindow]);
 
   const scroll = (direction) => {
     if (sliderRef.current) {
@@ -99,7 +121,7 @@ const Achievements = () => {
   };
 
   return (
-    <section className="achievements-section" id="achievements">
+    <section className="achievements-section" id="achievements" ref={sectionRef}>
       <div className="achievements-particles" aria-hidden="true">
         {particles.map((p) => (
           <span
@@ -119,10 +141,10 @@ const Achievements = () => {
 
       <motion.div
         className="achievements-content"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.1 }}
-        transition={{ duration: 0.8 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <div className="achievements-header">
           <span className="ach-subtitle">RECOGNITIONS</span>
@@ -134,7 +156,7 @@ const Achievements = () => {
           </p>
         </div>
 
-        <div 
+        <div
           className="achievements-slider-wrapper"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -148,17 +170,15 @@ const Achievements = () => {
             <div className="slider-edge-blur left-blur" />
             <div className="slider-edge-blur right-blur" />
 
-            <div 
+            <div
               className="achievements-slider"
               ref={sliderRef}
             >
               {[...CERTIFICATES, ...CERTIFICATES, ...CERTIFICATES].map((cert, index) => (
-                <CertCard 
+                <CertCard
                   key={`${cert.id}-${index}`}
                   cert={cert}
-                  index={index}
                   setSelectedImage={setSelectedImage}
-                  sliderRef={sliderRef}
                 />
               ))}
             </div>
@@ -173,14 +193,14 @@ const Achievements = () => {
       {/* Modal / Popup */}
       <AnimatePresence>
         {selectedImage && (
-          <motion.div 
+          <motion.div
             className="cert-modal-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImage(null)}
           >
-            <motion.div 
+            <motion.div
               className="cert-modal-content"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}

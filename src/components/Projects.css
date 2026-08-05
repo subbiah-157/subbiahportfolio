@@ -4,7 +4,7 @@
 
 /* ── Section wrapper ─────────────────────────────────── */
 .projects-section {
-    padding: 60px 5% 100px;
+    padding: 30px 5% 30px;
     position: relative;
     max-width: 1400px;
     margin: 0 auto;
@@ -20,7 +20,7 @@
     position: relative;
     z-index: 1;
     text-align: center;
-    margin-bottom: 72px;
+    margin-bottom: 35px;
 }
 
 .section-eyebrow {

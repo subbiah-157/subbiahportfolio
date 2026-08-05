@@ -291,6 +291,11 @@
     border-radius: 15px;
 }
 
+.pm-image-preview-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
 .pm-image-preview {
     width: 150px;
     height: 100px;
@@ -309,11 +314,65 @@
     object-fit: cover;
 }
 
+.pm-remove-preview-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ef4444;
+    color: #ffffff;
+    border: 2px solid #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    z-index: 5;
+}
+
+.pm-remove-preview-badge:hover {
+    background: #dc2626;
+    transform: scale(1.15);
+}
+
 .pm-upload-controls {
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+.pm-upload-buttons-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pm-remove-image-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 10px;
+    color: #f87171;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pm-remove-image-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #ffffff;
+    transform: translateY(-1px);
 }
 
 .pm-file-label {
@@ -564,6 +623,7 @@
     color: #94a3b8;
     line-height: 1.5;
     display: -webkit-box;
+    line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
@@ -757,6 +817,7 @@
     color: white;
     letter-spacing: -1px;
     background: linear-gradient(to right, #fff, #818cf8);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }

@@ -15,40 +15,36 @@ export const metadata = {
   metadataBase: new URL("https://subbiahportfolio.vercel.app"),
 
   title: {
-    default: "Subbiah Muthu M | AI-Powered Full Stack Developer",
+    default:
+      "Subbiah Muthu M | AI-Powered SaaS Engineer | Full Stack Developer | React • Next.js • MERN • Java",
     template: "%s | Subbiah Muthu M",
   },
 
   description:
-    "Subbiah Muthu M is an AI-Powered Full Stack Developer specializing in Java, Spring Boot, React, Next.js, Node.js, MongoDB, Cloud Computing, Azure, Mobile App Development, Artificial Intelligence, and Enterprise Software Solutions.",
+    "Subbiah Muthu M — AI-Powered SaaS Engineer & Full Stack Developer specializing in React, Next.js, MERN, Java, Azure Cloud, CI/CD Pipelines, AI Agents, n8n, and building scalable enterprise applications.",
 
   keywords: [
     "Subbiah Muthu M",
     "Subbiah Muthu",
-    "AI Engineer",
-    "Artificial Intelligence Engineer",
+    "AI-Powered SaaS Engineer",
+    "SaaS Engineer",
+    "Full Stack Developer",
+    "AI Agents",
+    "n8n",
+    "CI/CD Pipeline",
+    "Azure Cloud",
+    "React",
+    "Next.js",
+    "MERN Stack",
+    "Java",
+    "Spring Boot",
+    "Node.js",
+    "MongoDB",
+    "Building Scalable Enterprise Applications",
     "AI Developer",
     "Generative AI Developer",
-    "Machine Learning Engineer",
-    "Prompt Engineer",
-    "Full Stack Developer",
-    "Java Full Stack Developer",
     "Software Engineer",
-    "Software Developer",
-    "Web Developer",
-    "Frontend Developer",
-    "Backend Developer",
-    "Java Developer",
-    "Spring Boot Developer",
-    "React Developer",
-    "Next.js Developer",
-    "Node.js Developer",
-    "MongoDB Developer",
-    "MySQL Developer",
-    "Azure Developer",
     "Cloud Computing",
-    "Artificial Intelligence",
-    "Machine Learning",
   ],
 
   authors: [
@@ -79,9 +75,10 @@ export const metadata = {
   },
 
   openGraph: {
-    title: "Subbiah Muthu M | AI-Powered Full Stack Developer",
+    title:
+      "Subbiah Muthu M | AI-Powered SaaS Engineer | Full Stack Developer",
     description:
-      "Portfolio showcasing AI, Java, Spring Boot, React, Next.js, Azure, Cloud Computing and Software Engineering projects.",
+      "AI-Powered SaaS Engineer & Full Stack Developer specializing in React, Next.js, MERN, Java, Azure Cloud, CI/CD Pipelines, AI Agents, n8n, and building scalable enterprise applications.",
     url: "https://subbiahportfolio.vercel.app/",
     siteName: "Subbiah Portfolio",
     images: [
@@ -98,9 +95,10 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Subbiah Muthu M | AI-Powered Full Stack Developer",
+    title:
+      "Subbiah Muthu M | AI-Powered SaaS Engineer | Full Stack Developer",
     description:
-      "AI Engineer, Full Stack Developer, Java Developer, Azure Developer and Software Engineer.",
+      "AI-Powered SaaS Engineer & Full Stack Developer | React • Next.js • MERN • Java | Azure Cloud • CI/CD • AI Agents • n8n | Building Scalable Enterprise Applications",
     images: ["/images/logo.png"],
   },
 
@@ -117,6 +115,8 @@ export const metadata = {
   category: "Technology",
 };
 
+import SmoothScroll from "@/components/SmoothScroll";
+
 export default function RootLayout({ children }) {
   const personSchema = {
     "@context": "https://schema.org",
@@ -124,9 +124,9 @@ export default function RootLayout({ children }) {
     name: "Subbiah Muthu M",
     url: "https://subbiahportfolio.vercel.app/",
     image: "https://subbiahportfolio.vercel.app/images/logo.png",
-    jobTitle: "AI-Powered Full Stack Developer",
+    jobTitle: "AI-Powered SaaS Engineer | Full Stack Developer",
     description:
-      "AI-Powered Full Stack Developer specializing in Java, Spring Boot, React, Next.js, Node.js, MongoDB, Azure and Cloud Computing.",
+      "AI-Powered SaaS Engineer & Full Stack Developer specializing in React, Next.js, MERN, Java, Azure Cloud, CI/CD Pipelines, AI Agents, n8n, and building scalable enterprise applications.",
     sameAs: [
       "https://github.com/subbiah-157",
       "https://www.linkedin.com/in/subbiah-muthu-m",
@@ -146,7 +146,7 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(personSchema),
           }}
         />
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

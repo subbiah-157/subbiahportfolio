@@ -19,6 +19,7 @@ import {
   SiEclipseide,
   SiGit,
   SiGithub,
+  SiDocker,
   SiN8N,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
@@ -55,10 +56,11 @@ const TOOL_BADGES = [
   { label: "VS Code", icon: <SiVscodium />, color: "#007ACC", x: 34, y: 20, dur: 3.6, delay: 0.3 },
   { label: "Antigravity", icon: null, color: "#c084fc", x: 54, y: 10, dur: 4.5, delay: 0.9 },
   { label: "Netlify", icon: <SiNetlify />, color: "#00C7B7", x: 78, y: 22, dur: 3.8, delay: 0.6 },
-  { label: "Vercel", icon: <SiVercel />, color: "#ffffff", x: 84, y: 62, dur: 4.1, delay: 1.2 },
   { label: "Eclipse", icon: <SiEclipseide />, color: "#F7941E", x: 88, y: 42, dur: 3.2, delay: 1.5 },
   { label: "Git", icon: <SiGit />, color: "#F05032", x: 6, y: 44, dur: 4.0, delay: 0.5 },
-  { label: "GitHub", icon: <SiGithub />, color: "#e2e8f0", x: 65, y: 82, dur: 3.7, delay: 1.8 },
+  { label: "GitHub", icon: <SiGithub />, color: "#e2e8f0", x: 60, y: 82, dur: 3.7, delay: 1.8 },
+  { label: "Docker", icon: <SiDocker />, color: "#2496ED", x: 74, y: 70, dur: 3.9, delay: 1.5 },
+  { label: "Vercel", icon: <SiVercel />, color: "#ffffff", x: 86, y: 56, dur: 4.1, delay: 1.2 },
 ];
 
 /* ── Floating particles ─────────────────────────────────────── */
@@ -136,7 +138,13 @@ const Skills = () => {
       <div className="skills-columns">
 
         {/* ════════════ LEFT — Bookshelf / Rack ════════════ */}
-        <div className="skills-shelf-col">
+        <motion.div
+          className="skills-shelf-col"
+          initial={{ opacity: 0, x: -60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
           <div className="shelf-rack">
             <div className="rack-top-bar" />
 
@@ -170,10 +178,16 @@ const Skills = () => {
           </div>
 
           <p className="shelf-caption">Tech Stack Library</p>
-        </div>
+        </motion.div>
 
         {/* ════════════ RIGHT — Workspace Scene ════════════ */}
-        <div className="skills-workspace-col">
+        <motion.div
+          className="skills-workspace-col"
+          initial={{ opacity: 0, x: 60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
           <div className="workspace-scene">
 
             {/* background glow blob */}
@@ -390,7 +404,7 @@ const Skills = () => {
             {/* CSS screen glow overlay */}
             <div className="ws-screen-glow" />
           </div>
-        </div>
+        </motion.div>
 
         </div>{/* /skills-columns */}
       </motion.div>

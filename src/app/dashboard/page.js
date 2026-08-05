@@ -181,6 +181,7 @@ export default function Dashboard() {
       {/* 📌 SIDEBAR */}
       <motion.div
         className={`dashboard-sidebar ${sidebarOpen ? "open" : "closed"}`}
+        data-lenis-prevent
         initial={false}
         animate={{
           width: isMobile ? (sidebarOpen ? 280 : 0) : (sidebarOpen ? 280 : 80),
@@ -298,7 +299,7 @@ export default function Dashboard() {
         </header>
 
         {/* 📄 CONTENT AREA */}
-        <main className="dashboard-content">
+        <main className="dashboard-content" data-lenis-prevent>
           {user && user._id && <ProjectManager user={user} />}
         </main>
       </div>

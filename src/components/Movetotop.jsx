@@ -27,14 +27,21 @@ const Movetotop = () => {
         }
 
         // 2. Scroll event listener for progress indicator
+        let ticking = false;
         const handleScroll = () => {
-            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-            const currentScroll = window.scrollY;
-            const scrollPercentage = (currentScroll / totalScroll) * 100;
-            setProgress(scrollPercentage);
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+                    const currentScroll = window.scrollY;
+                    const scrollPercentage = totalScroll > 0 ? (currentScroll / totalScroll) * 100 : 0;
+                    setProgress((prev) => (Math.abs(prev - scrollPercentage) > 0.5 ? scrollPercentage : prev));
+                    ticking = false;
+                });
+                ticking = true;
+            }
         };
 
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
 
         return () => {
             if (contactSection) observer.unobserve(contactSection);
@@ -43,10 +50,14 @@ const Movetotop = () => {
     }, []);
 
     const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-        });
+        if (window.lenis) {
+            window.lenis.scrollTo(0);
+        } else {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+            });
+        }
     };
 
     return (

@@ -95,7 +95,7 @@ const truncateText = (text, limit) => {
 /* ─── Single Project Card ───────────────────────────── */
 function ProjectCard({ project, index, onImageClick, onDetailsClick }) {
     const ref = useRef(null);
-    const inView = useInView(ref, { once: true, margin: "-60px" });
+    const inView = useInView(ref, { once: false, margin: "-60px" });
 
     const techStack = Array.isArray(project.techStack)
         ? project.techStack
@@ -378,7 +378,7 @@ export default function Projects() {
                 variants={sectionVariants}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, margin: "-80px" }}
+                viewport={{ once: false, margin: "-80px" }}
             >
                 <motion.div className="section-eyebrow" variants={headerVariants}>
                     <span>PORTFOLIO</span>
