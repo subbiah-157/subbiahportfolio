@@ -64,31 +64,31 @@ export default function Header() {
 
   const navLinks = ["Home", "About", "Skills", "Projects", "Services"];
 
-  // ✅ Contact scroll
-  const handleContactClick = () => {
-    setActiveSection("contact");
-    if (window.lenis) {
-      window.lenis.scrollTo("#contact");
-    } else {
-      const section = document.getElementById("contact");
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
-
-  // ✅ Nav smooth scroll
-  const handleNavClick = (id, e) => {
-    e.preventDefault(); // stop default jump
+  // ✅ Scroll to section and update browser URL only when clicked
+  const scrollToSection = (id) => {
     setActiveSection(id);
+    const targetUrl = id === "home" ? "/" : `/#${id}`;
+    window.history.pushState(null, "", targetUrl);
+
     if (window.lenis) {
-      window.lenis.scrollTo(`#${id}`);
+      window.lenis.scrollTo(`#${id}`, { duration: 1.1 });
     } else {
       const section = document.getElementById(id);
       if (section) {
         section.scrollIntoView({ behavior: "smooth" });
       }
     }
+  };
+
+  // ✅ Contact scroll
+  const handleContactClick = () => {
+    scrollToSection("contact");
+  };
+
+  // ✅ Nav smooth scroll
+  const handleNavClick = (id, e) => {
+    e.preventDefault(); // stop default jump
+    scrollToSection(id);
   };
 
   return (

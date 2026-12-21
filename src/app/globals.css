@@ -18,10 +18,6 @@
   margin: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 /* Lenis Smooth Scroll Optimization */
 html.lenis, html.lenis body {
   height: auto;
@@ -41,16 +37,6 @@ html.lenis, html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
-}
-
-/* Global GPU hardware acceleration for buttery smooth scrolling */
-section,
-.hero,
-.project-card,
-.service-preview-card,
-.border-glow-card {
-  transform: translateZ(0);
-  backface-visibility: hidden;
 }
 
 body {

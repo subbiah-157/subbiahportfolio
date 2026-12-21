@@ -252,7 +252,7 @@ const Services = () => {
         className="services-container"
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         
@@ -262,7 +262,7 @@ const Services = () => {
             className="services-subtitle"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
             SOLUTIONS I OFFER
@@ -271,7 +271,7 @@ const Services = () => {
             className="services-title"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             My <span className="highlight">Services</span>
@@ -280,7 +280,7 @@ const Services = () => {
             className="services-desc"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             Transforming ideas into high-performance digital realities with precision and creativity.
@@ -298,7 +298,7 @@ const Services = () => {
                   onClick={() => setActiveService(service)}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: false }}
+                  viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
                   whileHover={{ x: 10 }}
                   style={{ "--service-color": service.color }}

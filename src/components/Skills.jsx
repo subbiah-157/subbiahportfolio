@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import "./Skills.css";
 
 import {
@@ -63,34 +63,21 @@ const TOOL_BADGES = [
   { label: "Vercel", icon: <SiVercel />, color: "#ffffff", x: 86, y: 56, dur: 4.1, delay: 1.2 },
 ];
 
-/* ── Floating particles ─────────────────────────────────────── */
-const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
+/* ── Floating particles (deterministic, zero hydration mismatch) ── */
+const PARTICLES = Array.from({ length: 12 }, (_, i) => ({
   id: i,
-  x: Math.random() * 100,
-  y: Math.random() * 100,
-  size: 1.5 + Math.random() * 2.5,
-  delay: Math.random() * 6,
-  dur: 4 + Math.random() * 5,
+  x: (i * 37 + 13) % 100,
+  y: (i * 53 + 7) % 100,
+  size: 1.5 + (i % 3) * 0.7,
+  delay: (i * 0.45) % 5,
+  dur: 4 + (i % 4),
 }));
 
 /* ══════════════════════════════════════════════════════════════
    Component
    ══════════════════════════════════════════════════════════════ */
 const Skills = () => {
-  const [particles, setParticles] = useState([]);
   const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const generated = Array.from({ length: 18 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: 1.5 + Math.random() * 2.5,
-      delay: Math.random() * 6,
-      dur: 4 + Math.random() * 5,
-    }));
-    setParticles(generated);
-  }, []);
 
   return (
     <section
@@ -102,12 +89,12 @@ const Skills = () => {
         className="skills-motion-wrapper"
         initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.12 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.85, ease: "easeOut" }}
       >
       {/* ── Ambient particles ── */}
       <div className="skills-particles" aria-hidden="true">
-        {particles.map((p) => (
+        {PARTICLES.map((p) => (
           <span
             key={p.id}
             className="particle"
@@ -142,7 +129,7 @@ const Skills = () => {
           className="skills-shelf-col"
           initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <div className="shelf-rack">
@@ -185,7 +172,7 @@ const Skills = () => {
           className="skills-workspace-col"
           initial={{ opacity: 0, x: 60 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <div className="workspace-scene">

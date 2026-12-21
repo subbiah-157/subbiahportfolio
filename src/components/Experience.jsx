@@ -4,6 +4,24 @@ import { FaStar, FaCheckCircle, FaExternalLinkAlt, FaTrophy, FaAward, FaTimes, F
 import { motion } from "framer-motion";
 import "./Experience.css";
 
+function calculateDuration(startDateStr) {
+  const start = new Date(startDateStr);
+  const now = new Date();
+  let totalMonths =
+    (now.getFullYear() - start.getFullYear()) * 12 +
+    (now.getMonth() - start.getMonth()) +
+    1;
+  if (totalMonths < 1) totalMonths = 1;
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  const parts = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? "Year" : "Years"}`);
+  if (months > 0) parts.push(`${months} ${months === 1 ? "Month" : "Months"}`);
+  return parts.join(" ");
+}
+
 export default function Experience() {
   const [selectedImage, setSelectedImage] = useState(null);
 
@@ -22,6 +40,27 @@ export default function Experience() {
 
   const experiences = [
     {
+      id: "nooliq",
+      periodTag: "Present",
+      periodDate: "Oct 2026 – Present",
+      phaseBadge: "SYSTEM ARCHITECTURE PHASE",
+      role: "Junior Full Stack Developer",
+      company: "Nooliq Technologies, Pallikaranai, Chennai",
+      type: "Full-time",
+      durationBadge: calculateDuration("2026-10-01"),
+      summary:
+        "Engineering the Noolbook EduTech product with a focus on scalable system design, microservices architecture, and high-efficiency monorepo workflows powered by Turborepo.",
+      highlights: [
+        "Designed and implemented scalable system architectures and microservices for the Noolbook EduTech platform",
+        "Structured and maintained multi-package monorepo workflows with Turborepo build caching and shared packages",
+        "Developed modular backend services and APIs supporting high-reliability educational product features",
+        "Optimized cross-service performance, code maintainability, and production deployment pipelines",
+      ],
+      outcome: "Building scalable, modular EduTech systems for the Noolbook product.",
+      certUrl: null,
+      certUrl2: null,
+    },
+    {
       id: "freelancing",
       periodTag: "Present",
       periodDate: "April 2026 – Present",
@@ -29,7 +68,7 @@ export default function Experience() {
       role: "Freelancer",
       company: "Auraphoenix",
       type: "Self-Employed / Independent",
-      durationBadge: "Present",
+      durationBadge: calculateDuration("2026-04-01"),
       summary:
         "Architected and delivered custom web applications, responsive client platforms, and high-performance UI solutions tailored to unique business specifications.",
       highlights: [
@@ -62,7 +101,7 @@ export default function Experience() {
       outcome: "Successfully delivered AI-driven web and mobile applications in production.",
       certUrl: null,
       certUrl2: null,
-      profileImage: "/images/Subbiah_Muthu.M.png",
+      profileImage: "/images/devopstrio-profile.png",
       achievements: [
         { id: 1, img: "/images/award1.jpg", title: "Recognition & Quality Champion Award" },
         { id: 2, img: "/images/award2.jpg", title: "Project Excellence Recognition" },
@@ -103,7 +142,7 @@ export default function Experience() {
         className="experience-motion-wrapper"
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <div className="prof-exp-container">

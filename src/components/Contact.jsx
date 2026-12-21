@@ -109,7 +109,6 @@ const Contact = () => {
   const [errors, setErrors] = useState({});
   const [visible, setVisible] = useState(false);
   const [showScrollButton, setShowScrollButton] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [hoveredPill, setHoveredPill] = useState(null); // { row, index }
 
   const sectionRef = useRef(null);
@@ -117,6 +116,7 @@ const Contact = () => {
   const bottomRowRef = useRef(null);
   const hubRef       = useRef(null);
   const svgRef       = useRef(null);
+  const progressCircleRef = useRef(null);
 
   const [lines, setLines] = useState([]);
 
@@ -170,14 +170,16 @@ const Contact = () => {
     );
     if (sectionRef.current) obs.observe(sectionRef.current);
 
+    const circumference = 2 * Math.PI * 22;
     let ticking = false;
     const handleScroll = () => {
         if (!ticking) {
             window.requestAnimationFrame(() => {
-                const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-                const currentScroll = window.scrollY;
-                const scrollPercentage = totalScroll > 0 ? (currentScroll / totalScroll) * 100 : 0;
-                setScrollProgress((prev) => (Math.abs(prev - scrollPercentage) > 0.5 ? scrollPercentage : prev));
+                if (progressCircleRef.current) {
+                    const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+                    const pct = totalScroll > 0 ? Math.min(Math.max(window.scrollY / totalScroll, 0), 1) : 0;
+                    progressCircleRef.current.style.strokeDashoffset = `${circumference * (1 - pct)}`;
+                }
                 ticking = false;
             });
             ticking = true;
@@ -343,7 +345,7 @@ const Contact = () => {
         className="contact-motion-wrapper"
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <div className="contact-header">
@@ -643,6 +645,7 @@ const Contact = () => {
       >
         <svg className="progress-ring-svg" viewBox="0 0 50 50">
           <circle
+            ref={progressCircleRef}
             className="progress-ring-circle"
             strokeWidth="3"
             fill="transparent"
@@ -651,7 +654,7 @@ const Contact = () => {
             cy="25"
             style={{
               strokeDasharray: `${2 * Math.PI * 22}`,
-              strokeDashoffset: `${2 * Math.PI * 22 - (scrollProgress / 100) * 2 * Math.PI * 22}`
+              strokeDashoffset: `${2 * Math.PI * 22}`
             }}
           />
         </svg>

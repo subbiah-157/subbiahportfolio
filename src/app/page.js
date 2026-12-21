@@ -18,7 +18,7 @@ export function PortfolioView({ initialSection = "home" }) {
     if (initialSection && initialSection !== "home") {
       const timer = setTimeout(() => {
         if (window.lenis) {
-          window.lenis.scrollTo(`#${initialSection}`);
+          window.lenis.scrollTo(`#${initialSection}`, { duration: 1.1 });
         } else {
           const el = document.getElementById(initialSection);
           if (el) {
@@ -29,54 +29,6 @@ export function PortfolioView({ initialSection = "home" }) {
       return () => clearTimeout(timer);
     }
   }, [initialSection]);
-
-  useEffect(() => {
-    const sectionIds = [
-      "home",
-      "about",
-      "experience",
-      "skills",
-      "process",
-      "projects",
-      "services",
-      "achievements",
-      "contact",
-    ];
-
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (!sections.length) return;
-
-    let activeHash = window.location.hash;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("id");
-            const newHash = id === "home" ? "" : `#${id}`;
-            const targetUrl = id === "home" ? window.location.pathname : `#${id}`;
-
-            if (id && activeHash !== newHash) {
-              activeHash = newHash;
-              window.history.replaceState(null, "", targetUrl);
-            }
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: "-25% 0px -45% 0px",
-        threshold: 0.1,
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className="flex flex-col min-h-screen">

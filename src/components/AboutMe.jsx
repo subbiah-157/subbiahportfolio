@@ -15,7 +15,7 @@ export default function AboutMe() {
           className="about-left"
           initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <span className="about-subtitle">Get To Know Me</span>
@@ -55,7 +55,7 @@ export default function AboutMe() {
           className="about-right"
           initial={{ opacity: 0, x: 60 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <span className="about-subtitle">Academics</span>

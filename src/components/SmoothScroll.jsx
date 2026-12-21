@@ -5,18 +5,18 @@ import Lenis from "lenis";
 
 export default function SmoothScroll({ children }) {
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
+      lerp: 0.1,
       smoothWheel: true,
-      wheelMultiplier: 1.1,
-      touchMultiplier: 1.5,
+      syncTouch: false,
+      wheelMultiplier: 1.0,
       infinite: false,
     });
 
-    let animationFrameId;
+    let animationFrameId = null;
 
     function raf(time) {
       lenis.raf(time);
@@ -29,7 +29,7 @@ export default function SmoothScroll({ children }) {
     window.lenis = lenis;
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
       lenis.destroy();
       delete window.lenis;
     };

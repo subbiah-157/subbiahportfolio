@@ -121,10 +121,8 @@
   border-radius: 16px;
   padding: 22px 18px 32px;
   box-shadow:
-    0 0 55px rgba(99,102,241,0.13),
-    0 22px 60px rgba(0,0,0,0.55),
-    inset 0 1px 0 rgba(255,255,255,0.05);
-  backdrop-filter: blur(14px);
+    0 0 36px rgba(99,102,241,0.12),
+    0 16px 40px rgba(0,0,0,0.5);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -139,8 +137,8 @@
   animation: topBarPulse 3s ease-in-out infinite alternate;
 }
 @keyframes topBarPulse {
-  0%   { opacity: 0.5; filter: none; }
-  100% { opacity: 1;   filter: drop-shadow(0 0 6px #c084fc); }
+  0%   { opacity: 0.55; }
+  100% { opacity: 1; }
 }
 
 /* Side legs */
@@ -391,17 +389,11 @@
   background: radial-gradient(
     ellipse,
     rgba(99,102,241,0.16) 0%,
-    rgba(192,132,252,0.09) 50%,
-    transparent 80%
+    rgba(192,132,252,0.08) 45%,
+    transparent 72%
   );
-  filter: blur(32px);
   pointer-events: none;
-  animation: blobPulse 5.5s ease-in-out infinite alternate;
   z-index: 0;
-}
-@keyframes blobPulse {
-  0%   { transform: scale(0.88); opacity: 0.65; }
-  100% { transform: scale(1.12); opacity: 1; }
 }
 
 /* ── Tool floating badges ────────────────────────────────────── */
@@ -410,14 +402,11 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  background: rgba(15,10,46,0.88);
+  background: rgba(15,10,46,0.92);
   border: 1px solid var(--badge-color, #6366f1);
   border-radius: 20px;
   padding: 4px 9px 4px 6px;
-  box-shadow:
-    0 0 10px color-mix(in srgb, var(--badge-color) 40%, transparent),
-    0 4px 14px rgba(0,0,0,0.45);
-  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.45);
   cursor: default;
   z-index: 20;
   animation: badgeFloat var(--badge-dur, 3.5s) ease-in-out var(--badge-delay, 0s) infinite alternate;

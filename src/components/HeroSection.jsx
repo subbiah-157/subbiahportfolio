@@ -15,7 +15,8 @@ const HeroBackgroundCanvas = () => {
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        let animationFrameId;
+        let animationFrameId = null;
+        let isVisible = true;
         let width = (canvas.width = canvas.offsetWidth || window.innerWidth);
         let height = (canvas.height = canvas.offsetHeight || window.innerHeight);
 
@@ -32,8 +33,8 @@ const HeroBackgroundCanvas = () => {
             window.addEventListener("resize", handleResize);
         }
 
-        // Generate 110 small neon green glowing circular dots (4px - 5.5px size)
-        const NUM_DOTS = 110;
+        // Generate glowing circular dots (4px - 5.5px size)
+        const NUM_DOTS = 75;
         const dots = Array.from({ length: NUM_DOTS }, () => {
             const anchorX = Math.random() * width;
             const anchorY = Math.random() * height;
@@ -59,20 +60,23 @@ const HeroBackgroundCanvas = () => {
         let tick = 0;
 
         const render = () => {
+            if (!isVisible) {
+                animationFrameId = null;
+                return;
+            }
             tick++;
             ctx.clearRect(0, 0, width, height);
 
             // Update dot positions & draw connections
+            ctx.lineWidth = 0.7;
             for (let i = 0; i < dots.length; i++) {
                 const dot = dots[i];
                 dot.x = dot.anchorX + Math.sin(tick * dot.speedX + dot.phaseX) * dot.floatRangeX;
                 dot.y = dot.anchorY + Math.cos(tick * dot.speedY + dot.phaseY) * dot.floatRangeY;
 
-                // Opacity blinking strictly between 0.30 and 1.00
                 const opacitySin = Math.sin(tick * dot.pulseSpeed + dot.pulsePhase);
                 dot.opacity = 0.3 + (opacitySin + 1) * 0.35;
 
-                // Draw subtle connecting lines between nearby dots (max dist 115px, opacity 10-15%)
                 for (let j = i + 1; j < dots.length; j++) {
                     const other = dots[j];
                     const dx = dot.x - other.x;
@@ -81,46 +85,56 @@ const HeroBackgroundCanvas = () => {
 
                     if (distSq < 13225) { // 115^2
                         const dist = Math.sqrt(distSq);
-                        const lineOpacity = (1 - dist / 115) * 0.14; // max ~0.14 (14%)
+                        const lineOpacity = (1 - dist / 115) * 0.14;
                         ctx.beginPath();
                         ctx.moveTo(dot.x, dot.y);
                         ctx.lineTo(other.x, other.y);
                         ctx.strokeStyle = `rgba(129, 140, 248, ${lineOpacity})`;
-                        ctx.lineWidth = 0.7;
                         ctx.stroke();
                     }
                 }
             }
 
-            // Render all small glowing neon green circular dots
+            // Render glowing circular dots without expensive per-frame shadowBlur
             for (let i = 0; i < dots.length; i++) {
                 const dot = dots[i];
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
-
-                // Fade out dots as they approach top boundary to keep navbar transparent & clean
                 let renderOpacity = dot.opacity;
                 if (dot.y < 35) {
                     renderOpacity *= Math.max(0, dot.y / 35);
                 }
 
-                // Neon glow effect
                 ctx.fillStyle = dot.color;
-                ctx.globalAlpha = renderOpacity;
-                ctx.shadowColor = dot.color;
-                ctx.shadowBlur = 10;
+                ctx.globalAlpha = renderOpacity * 0.22;
+                ctx.beginPath();
+                ctx.arc(dot.x, dot.y, dot.radius * 2.2, 0, Math.PI * 2);
                 ctx.fill();
-                ctx.restore();
+
+                ctx.globalAlpha = renderOpacity;
+                ctx.beginPath();
+                ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
+                ctx.fill();
             }
+            ctx.globalAlpha = 1;
 
             animationFrameId = requestAnimationFrame(render);
         };
 
+        const visibilityObserver = new IntersectionObserver(
+            ([entry]) => {
+                isVisible = entry.isIntersecting;
+                if (isVisible && animationFrameId === null) {
+                    animationFrameId = requestAnimationFrame(render);
+                }
+            },
+            { threshold: 0.01 }
+        );
+        visibilityObserver.observe(canvas);
+
         animationFrameId = requestAnimationFrame(render);
 
         return () => {
-            cancelAnimationFrame(animationFrameId);
+            if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
+            visibilityObserver.disconnect();
             resizeObserver.disconnect();
             window.removeEventListener("resize", handleResize);
         };
@@ -175,17 +189,21 @@ const TypewriterRole = () => {
 };
 
 export default function HeroSection() {
-    const [scrollProgress, setScrollProgress] = useState(0);
+    const sideLineRef = useRef(null);
 
     useEffect(() => {
         let ticking = false;
+        const heroEl = document.getElementById("home");
+        const heroHeight = heroEl?.offsetHeight || 800;
+
         const handleScroll = () => {
             if (!ticking) {
                 window.requestAnimationFrame(() => {
-                    const scrollPos = window.scrollY;
-                    const heroHeight = document.getElementById("home")?.offsetHeight || 800;
-                    const progress = Math.min(scrollPos / heroHeight, 1);
-                    setScrollProgress((prev) => (Math.abs(prev - progress) > 0.01 ? progress : prev));
+                    if (sideLineRef.current) {
+                        const progress = Math.min(window.scrollY / heroHeight, 1);
+                        sideLineRef.current.style.height = `${120 + progress * 200}px`;
+                        sideLineRef.current.style.opacity = `${1 - progress * 0.5}`;
+                    }
                     ticking = false;
                 });
                 ticking = true;
@@ -219,7 +237,7 @@ export default function HeroSection() {
                         className="hero-left"
                         initial={{ opacity: 0, x: -60 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false, amount: 0.2 }}
+                        viewport={{ once: true, amount: 0.15 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
                     >
                         <div className="hero-header">
@@ -262,7 +280,7 @@ export default function HeroSection() {
                         className="hero-right"
                         initial={{ opacity: 0, x: 60 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false, amount: 0.2 }}
+                        viewport={{ once: true, amount: 0.15 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
                     >
                         <div className="profile-container">
@@ -304,10 +322,11 @@ export default function HeroSection() {
                     <a href="https://wa.me/919500483108" className="side-social-link" title="WhatsApp" target="_blank" rel="noopener noreferrer"><FaWhatsapp /></a>
                 </div>
                 <div
+                    ref={sideLineRef}
                     className="side-social-line"
                     style={{
-                        height: `${120 + (scrollProgress * 200)}px`,
-                        opacity: 1 - (scrollProgress * 0.5)
+                        height: "120px",
+                        opacity: 1
                     }}
                 >
                     <div className="side-arrow-tip">

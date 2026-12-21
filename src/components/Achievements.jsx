@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 import "./Achievements.css";
-import { motion, AnimatePresence } from "framer-motion";
 import { FaChevronLeft, FaChevronRight, FaExpand, FaTimes } from "react-icons/fa";
 
 const CERTIFICATES = [
@@ -17,14 +17,18 @@ const CERTIFICATES = [
 
 const CertCard = ({ cert, setSelectedImage }) => {
   return (
-    <motion.div
+    <div
       className="cert-card"
-      whileHover={{ scale: 1.08, y: -8, zIndex: 50 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
       onClick={() => setSelectedImage(cert.image)}
     >
       <div className="cert-image-wrapper">
-        <img src={cert.image} alt="Certificate" className="cert-image" loading="lazy" />
+        <Image
+          src={cert.image}
+          alt="Certificate"
+          fill
+          sizes="340px"
+          className="cert-image"
+        />
         <div className="cert-overlay">
           <div className="cert-hover-icon">
             <FaExpand />
@@ -33,31 +37,27 @@ const CertCard = ({ cert, setSelectedImage }) => {
       </div>
       <div className="card-glow" />
       <div className="card-border" />
-    </motion.div>
+    </div>
   );
 };
 
+const ACH_PARTICLES = Array.from({ length: 10 }, (_, i) => ({
+  id: i,
+  x: (i * 41 + 11) % 100,
+  y: (i * 61 + 19) % 100,
+  size: 1.5 + (i % 3) * 0.6,
+  delay: (i * 0.5) % 5,
+  dur: 3 + (i % 4),
+}));
+
 const Achievements = () => {
-  const [particles, setParticles] = useState([]);
   const [selectedImage, setSelectedImage] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
   const [isInView, setIsInView] = useState(false);
-  const [isScrollingWindow, setIsScrollingWindow] = useState(false);
 
   const sliderRef = useRef(null);
   const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const generated = Array.from({ length: 12 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: 1.5 + Math.random() * 2,
-      delay: Math.random() * 5,
-      dur: 3 + Math.random() * 4,
-    }));
-    setParticles(generated);
-  }, []);
+  const isScrollingWindowRef = useRef(false);
 
   // Check section visibility in viewport
   useEffect(() => {
@@ -75,14 +75,14 @@ const Achievements = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Pause horizontal scroll during active page vertical scrolling for max FPS
+  // Pause horizontal scroll during active page vertical scrolling without React re-renders
   useEffect(() => {
     let scrollTimeout;
     const handleWindowScroll = () => {
-      setIsScrollingWindow(true);
+      isScrollingWindowRef.current = true;
       clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(() => {
-        setIsScrollingWindow(false);
+        isScrollingWindowRef.current = false;
       }, 150);
     };
 
@@ -94,10 +94,12 @@ const Achievements = () => {
   }, []);
 
   useEffect(() => {
+    if (isPaused || !isInView) return;
+
     let animationFrameId;
 
     const animate = () => {
-      if (!isPaused && isInView && !isScrollingWindow && sliderRef.current) {
+      if (!isScrollingWindowRef.current && sliderRef.current) {
         const slider = sliderRef.current;
         slider.scrollLeft += 1.5;
 
@@ -111,7 +113,7 @@ const Achievements = () => {
 
     animationFrameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationFrameId);
-  }, [isPaused, isInView, isScrollingWindow]);
+  }, [isPaused, isInView]);
 
   const scroll = (direction) => {
     if (sliderRef.current) {
@@ -123,7 +125,7 @@ const Achievements = () => {
   return (
     <section className="achievements-section" id="achievements" ref={sectionRef}>
       <div className="achievements-particles" aria-hidden="true">
-        {particles.map((p) => (
+        {ACH_PARTICLES.map((p) => (
           <span
             key={p.id}
             className="ach-particle"
@@ -139,13 +141,7 @@ const Achievements = () => {
         ))}
       </div>
 
-      <motion.div
-        className="achievements-content"
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
+      <div className="achievements-content">
         <div className="achievements-header">
           <span className="ach-subtitle">RECOGNITIONS</span>
           <h2 className="ach-heading">
@@ -188,33 +184,25 @@ const Achievements = () => {
             <FaChevronRight />
           </button>
         </div>
-      </motion.div>
+      </div>
 
       {/* Modal / Popup */}
-      <AnimatePresence>
-        {selectedImage && (
-          <motion.div
-            className="cert-modal-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedImage(null)}
+      {selectedImage && (
+        <div
+          className="cert-modal-overlay"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div
+            className="cert-modal-content"
+            onClick={(e) => e.stopPropagation()}
           >
-            <motion.div
-              className="cert-modal-content"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button className="modal-close" onClick={() => setSelectedImage(null)}>
-                <FaTimes />
-              </button>
-              <img src={selectedImage} alt="Expanded Certificate" className="modal-image" />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <button className="modal-close" onClick={() => setSelectedImage(null)}>
+              <FaTimes />
+            </button>
+            <img src={selectedImage} alt="Expanded Certificate" className="modal-image" decoding="async" />
+          </div>
+        </div>
+      )}
     </section>
   );
 };
